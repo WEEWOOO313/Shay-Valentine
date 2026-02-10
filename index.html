@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shay's Valentine Site 💙</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff9ecb,#8fd3ff);
+  color:#333;
+  text-align:center;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+}
+
+.active{ display:flex; }
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  max-width:500px;
+}
+
+img{
+  width:200px;
+  margin-bottom:15px;
+}
+
+button{
+  padding:12px 20px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.primary{ background:#ff4d6d;color:white; }
+.secondary{ background:#ccc; }
+
+#confetti{
+  font-size:28px;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <div class="card">
+    <h1>Hi Shay 💙</h1>
+    <p>I made you a tiny website… click below 👀</p>
+    <button class="primary" onclick="showPage('story')">Enter 💫</button>
+  </div>
+</div>
+
+<!-- STORY PAGE -->
+<div id="story" class="page">
+  <div class="card">
+    <img src="https://i.imgur.com/6RL8Z0p.png">
+    <h2>A tiny blue alien has something to ask…</h2>
+    <p>He practiced all week because Shay is very important 🥺</p>
+    <button class="primary" onclick="showPage('question')">Continue ➡️</button>
+  </div>
+</div>
+
+<!-- QUESTION PAGE -->
+<div id="question" class="page">
+  <div class="card">
+    <img src="https://i.imgur.com/6RL8Z0p.png">
+    <h1>Shay… will you be my Valentine? 💙</h1>
+    <button class="primary" onclick="sayYes()">Yes 💘</button>
+    <button id="noBtn" class="secondary" onclick="shrinkNo()">No 😈</button>
+    <div id="confetti"></div>
+  </div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+let size=16;
+
+function shrinkNo(){
+  size -=2;
+  const btn=document.getElementById("noBtn");
+  btn.style.fontSize=size+"px";
+  btn.style.padding=(size/1.3)+"px";
+
+  if(size<=6){
+    btn.innerText="ok fine 😭";
+  }
+}
+
+function sayYes(){
+  document.getElementById("confetti").innerText=
+  "🎉💙🎉 YAY SHAY SAID YES!! 🎉💙🎉";
+}
+</script>
+
+</body>
+</html>
